@@ -199,6 +199,15 @@ main {
   white-space: nowrap;
   overflow-wrap: normal;
 }
+/* same for a short second column (e.g. a "Type" column), combine as
+   {: .nowrap-first .nowrap-second} */
+.content table.nowrap-second td:nth-child(2),
+.content table.nowrap-second th:nth-child(2),
+.content table.nowrap-second td:nth-child(2) code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
 .content img {
   max-width: 100%;
   margin: 1rem 0;
