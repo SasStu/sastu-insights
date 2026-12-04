@@ -25,6 +25,26 @@ When I started with Intune in 2018 and 2019, that view was gone. The Intune admi
 
 ---
 
+## Table of Contents
+
+- [Table of Contents](#table-of-contents)
+- [How MDMWinsOverGP Brought It Back](#how-mdmwinsovergp-brought-it-back)
+- [TL;DR](#tldr)
+- [One Search Instead of a Script](#one-search-instead-of-a-script)
+- [Every Platform, Every Profile Kind](#every-platform-every-profile-kind)
+- [Not Only Settings: Every Assignment](#not-only-settings-every-assignment)
+- [Export: Take the Report With You](#export-take-the-report-with-you)
+- [Before You Start: The App Registration](#before-you-start-the-app-registration)
+- [Option A: The Stores](#option-a-the-stores)
+- [Option B: The Precompiled Build From GitHub](#option-b-the-precompiled-build-from-github)
+- [Option C: Build It Yourself With Your Own ID](#option-c-build-it-yourself-with-your-own-id)
+- [Rolling It Out With Intune](#rolling-it-out-with-intune)
+- [Setup in the Extension](#setup-in-the-extension)
+- [Limits](#limits)
+- [Key Takeaways](#key-takeaways)
+- [Try It and Tell Me What Breaks](#try-it-and-tell-me-what-breaks)
+- [References](#references)
+
 ## How MDMWinsOverGP Brought It Back
 
 My recent troubleshooting in [How Windows Autopatch Tattooed My Edge Settings](https://sastu-insights.com/posts/How-Windows-Autopatch-Tattooed-My-Edge-Settings/) was exactly that kind of question: where did `MDMWinsOverGP` come from? I had never configured it. To find the source, I wrote a Graph script that pulled every Settings Catalog policy, every security baseline and every custom OMA-URI profile in the tenant and searched them for `MDMWinsOverGP|ControlPolicyConflict`. The answer was two Windows Autopatch policies, one of each per ring.
@@ -46,7 +66,7 @@ That is how **Setting Lens for Intune** was born. I vibe coded it with Claude li
 - It covers Windows, iOS/iPadOS, macOS, Android and Linux, plus everything else assigned to the device: compliance, updates, apps, scripts, enrollment and app protection.
 - Export the result as HTML, Markdown, PDF or CSV. Example exports of a test device are online.
 - Read-only Microsoft Graph, your own app registration, no server, no telemetry, MIT license.
-- Install it from the Chrome Web Store (Edge Add-ons is in review), from the GitHub release, or build it yourself with your own extension ID.
+- Install it from Microsoft Edge Add-ons or the Chrome Web Store, from the GitHub release, or build it yourself with your own extension ID.
 - Roll it out with Intune: force-install it with the Settings Catalog and push the client ID and tenant ID with a ready-made remediation.
 
 ---
@@ -192,14 +212,14 @@ Here is my lab app registration with all three redirect URIs, one per install op
 
 ## Option A: The Stores
 
-The easiest way. Setting Lens is in the [Chrome Web Store](https://chromewebstore.google.com/detail/setting-lens-for-intune/laffggcndpfiefkcphfdmndahkibldab). Microsoft Edge can install it from there too, once you allow extensions from other stores when Edge asks. The Microsoft Edge Add-ons listing is in review; I will add the link here once it is published.
+The easiest way. Setting Lens is in [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/setting-lens-for-intune/mgdllinncocoihfghcaeaegklackdjhj) and in the [Chrome Web Store](https://chromewebstore.google.com/detail/setting-lens-for-intune/laffggcndpfiefkcphfdmndahkibldab). For Edge, take the Edge Add-ons version. Edge can also install it from the Chrome Web Store once you allow extensions from other stores, but then it is a second ID with its own redirect URI.
 
 Store installs update themselves and do not need developer mode.
 
 | Store | Redirect URI for the app registration |
 | --- | --- |
 | Chrome Web Store (also when Edge installs from there) | `https://laffggcndpfiefkcphfdmndahkibldab.chromiumapp.org/` |
-| Microsoft Edge Add-ons (in review) | `https://mgdllinncocoihfghcaeaegklackdjhj.chromiumapp.org/` |
+| Microsoft Edge Add-ons | `https://mgdllinncocoihfghcaeaegklackdjhj.chromiumapp.org/` |
 
 For your admins' devices, you can force-install the store version and push the client ID and tenant ID with Intune, see [Rolling It Out With Intune](#rolling-it-out-with-intune) below.
 
@@ -358,7 +378,7 @@ I built Setting Lens because I needed it, and I hope many of you will try it in 
 
 ## References
 
-- Setting Lens for Intune in the [Chrome Web Store](https://chromewebstore.google.com/detail/setting-lens-for-intune/laffggcndpfiefkcphfdmndahkibldab) (Edge Add-ons in review)
+- Setting Lens for Intune in [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/setting-lens-for-intune/mgdllinncocoihfghcaeaegklackdjhj) and the [Chrome Web Store](https://chromewebstore.google.com/detail/setting-lens-for-intune/laffggcndpfiefkcphfdmndahkibldab)
 - Website: [settinglens.sastu-insights.com](https://settinglens.sastu-insights.com)
 - Code, releases and issues: [github.com/SasStu/setting-lens-for-intune](https://github.com/SasStu/setting-lens-for-intune)
 - Example exports: [HTML](https://settinglens.sastu-insights.com/examples/SettingLens_CONTOSO-PC-001_example.html), [PDF](https://settinglens.sastu-insights.com/examples/SettingLens_CONTOSO-PC-001_example.pdf), [Markdown](https://github.com/SasStu/setting-lens-for-intune/blob/main/docs/examples/SettingLens_CONTOSO-PC-001_example.md)
