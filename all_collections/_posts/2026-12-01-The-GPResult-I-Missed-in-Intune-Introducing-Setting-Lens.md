@@ -23,6 +23,8 @@ Before Intune, a lot of my troubleshooting started with the same command: `gpres
 
 When I started with Intune in 2018 and 2019, that view was gone. The Intune admin center thinks in profiles: open a device, open its configuration, pick a profile, look at its settings, go back, pick the next profile. That works when you know which profile to look at. It does not work when the question is about a setting and you have no idea where it comes from.
 
+*Update 2026-12-04: Version 0.10 can also follow a device you open in Microsoft Defender, the Entra admin center or the Azure portal. See [Device Pages in Defender and Entra](#device-pages-in-defender-and-entra).*
+
 ---
 
 ## Table of Contents
@@ -34,6 +36,7 @@ When I started with Intune in 2018 and 2019, that view was gone. The Intune admi
 - [Every Platform, Every Profile Kind](#every-platform-every-profile-kind)
 - [Not Only Settings: Every Assignment](#not-only-settings-every-assignment)
 - [Export: Take the Report With You](#export-take-the-report-with-you)
+- [Device Pages in Defender and Entra](#device-pages-in-defender-and-entra)
 - [Before You Start: The App Registration](#before-you-start-the-app-registration)
 - [Option A: The Stores](#option-a-the-stores)
 - [Option B: The Precompiled Build From GitHub](#option-b-the-precompiled-build-from-github)
@@ -65,8 +68,9 @@ That is how **Setting Lens for Intune** was born. I vibe coded it with Claude li
 - Open a device, type part of a setting name, and see the setting's value and **every profile that sets it**, with how each profile reaches the device. Conflicts are marked in red.
 - It covers Windows, iOS/iPadOS, macOS, Android and Linux, plus everything else assigned to the device: compliance, updates, apps, scripts, enrollment and app protection.
 - Export the result as HTML, Markdown, PDF or CSV. Example exports of a test device are online.
+- Optional: the panel also follows a device you open in Microsoft Defender, the Entra admin center or the Azure portal.
 - Read-only Microsoft Graph, your own app registration, no server, no telemetry, MIT license.
-- Install it from Microsoft Edge Add-ons or the Chrome Web Store, from the GitHub release, or build it yourself with your own extension ID.
+- Install it from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/setting-lens-for-intune/mgdllinncocoihfghcaeaegklackdjhj) or the [Chrome Web Store](https://chromewebstore.google.com/detail/setting-lens-for-intune/laffggcndpfiefkcphfdmndahkibldab), from the GitHub release, or build it yourself with your own extension ID.
 - Roll it out with Intune: force-install it with the Settings Catalog and push the client ID and tenant ID with a ready-made remediation.
 
 ---
@@ -91,7 +95,7 @@ For every setting the panel shows:
 | Assigned | How each profile reaches the device: group, user or device, include or exclude, assignment filter and its result |
 {: .nowrap-first}
 
-When two profiles that reach the device set different values, the setting is marked as a conflict in red, with both values underneath. The counters at the top (Settings, Conflicts, Errors, Not reported, Gaps) and the filter chips take you straight to the problems.
+When two profiles that reach the device set different values, the setting is marked as a conflict in red, with both values underneath. The counters at the top (Settings, Conflicts, Errors, Not reported, Gaps) and the filter chips take you straight to the problems. The **Multiple profiles** chip shows only the settings that two or more profiles set, whether their values agree or not. That is the chip for the MDM Wins Over GP case: the same setting from two Autopatch profiles, no conflict, but worth knowing.
 
 The settings tree is sorted like the Settings Catalog picker. If you know `rsop.msc`: this is the same idea for Intune, a resultant set of settings for one device.
 
@@ -174,6 +178,21 @@ To see what you get before you install anything, here are the exports of the syn
 - [Markdown export](https://github.com/SasStu/setting-lens-for-intune/blob/main/docs/examples/SettingLens_CONTOSO-PC-001_example.md), shown on GitHub, which renders the tables
 
 Files are named `SettingLens_<device>_<date>` and go to your downloads folder. An export holds what the panel shows, including device, user, group and policy names, so treat it like any other report from your tenant. Secret values stay masked as `***`, and script bodies are never in it.
+
+---
+
+## Device Pages in Defender and Entra
+
+Since version 0.10, the panel can also follow a device you open in Defender, Entra or the Azure portal. Each portal is off until you switch it on under **Device pages** in the options; the browser asks once for access to that site.
+
+| Portal | How the panel finds the device |
+| --- | --- |
+| Microsoft Defender | Reads the Entra device ID on the device's **Overview** tab (other tabs show **Waiting for Defender** until it is open once) |
+| Microsoft Entra admin center | From the page address |
+| Azure portal | From the page address |
+{: .nowrap-first}
+
+A device that Intune does not manage shows **Not in Intune**. No new Graph permission is needed.
 
 ---
 
@@ -335,6 +354,8 @@ $ExtensionIds = @(
 
 Then create the remediation under **Devices** > **Scripts and remediations** > **Create**, upload both scripts, set **Run this script using the logged-on credentials** to **No** and **Run script in 64-bit PowerShell** to **Yes**, and assign it to your Intune admins' devices, for example daily. The browsers pick up the change within minutes; `edge://policy` with **Reload policies** shows it right away. Settings pushed this way show as locked in the options page, and the user only has to sign in.
 
+The [device pages](#device-pages-in-defender-and-entra) are the one thing Intune cannot switch on for you. The browser grants access to Defender, Entra or the Azure portal only after a click by the user, so each admin turns on the portals they want in the options.
+
 The details are in the [remediation README](https://github.com/SasStu/setting-lens-for-intune/tree/main/deploy/intune-remediation).
 
 ---
@@ -347,7 +368,8 @@ Whichever option you chose, the last step is the same:
 2. Enter the **Application (client) ID** and the **Directory (tenant) ID** or domain of your app registration, and select **Save**. If the remediation already pushed them, they show as locked and you can skip this step.
 3. Select **Test connection**.
 4. Under **Sections**, choose which optional sections you want. The status column shows whether your account has each permission, and **Grant access** asks Entra for the missing ones in one window (where your tenant allows user consent; otherwise an admin grants them on the app registration).
-5. Open a device in the Intune admin center and open the side panel.
+5. Optional: under **Device pages**, switch on Microsoft Defender, the Microsoft Entra admin center or the Azure portal. The browser asks once for access to each site you switch on.
+6. Open a device in the Intune admin center (or, with device pages on, in Defender, Entra or the Azure portal) and open the side panel.
 
 ![The Setting Lens options with the app registration, the sections and their permissions](/assets/images/2026/12/setting-lens-options.png)
 
@@ -355,7 +377,7 @@ Whichever option you chose, the last step is the same:
 
 ## Limits
 
-This is version 0.9. Some parts depend on what Intune reports for a device: when Intune's per-setting report has no row for a setting, the panel shows the profile's status instead and marks it with a PROFILE badge. App install states come from the primary user's view of the device. Some profile kinds have no **Open in admin center** link yet, and a few things have only been tested against test data, not on a real device. The full list is in the [README](https://github.com/SasStu/setting-lens-for-intune#limits-of-v1).
+This is version 0.10. Some parts depend on what Intune reports for a device: when Intune's per-setting report has no row for a setting, the panel shows the profile's status instead and marks it with a PROFILE badge. App install states come from the primary user's view of the device. Some profile kinds have no **Open in Intune** link yet, and a few things have only been tested against test data, not on a real device. The full list is in the [README](https://github.com/SasStu/setting-lens-for-intune#limits-of-v1).
 
 ---
 
@@ -367,6 +389,7 @@ This is version 0.9. Some parts depend on what Intune reports for a device: when
 - The app registration is the same for every install option, except for the redirect URI. Add one per option you use.
 - For your admins' devices, the Settings Catalog installs the extension and the remediation from the repository fills in the client ID and tenant ID, so nobody has to type them.
 - The example exports show what you get before you install anything.
+- If your investigation starts in Defender or Entra, switch on the device pages and the panel follows you there.
 
 ---
 
