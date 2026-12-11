@@ -15,12 +15,15 @@ tags:
   - "Browser Extension"
   - "Open Source"
 image: /assets/images/2026/12/setting-lens-011-header.jpg
+show_image: true
 header_title: "What's New in Setting Lens for Intune"
 header_cont: "Baseline comparison, better exports and device pages"
 ---
 Ten days ago I introduced [Setting Lens for Intune](https://sastu-insights.com/posts/The-GPResult-I-Missed-in-Intune-Introducing-Setting-Lens/), the side panel that shows every setting a device gets from Intune and which profiles set it. Since then there have been three releases. The biggest news is in 0.11: the panel can now compare a Windows device with a Microsoft baseline template, setting by setting.
 
 None of the new features needs a new Graph permission, so your app registration stays as it is.
+
+**Prefer to watch?** The [short demo on YouTube](https://www.youtube.com/watch?v=I8PAiH-9n0s) shows the baseline comparison, the new exports and the device pages in action.
 
 | Version | Released | What is new |
 | --- | --- | --- |
@@ -126,6 +129,7 @@ If a comparison looks wrong, or a setting lands in "Compare manually" although t
 
 ## References
 
+- Video: [Setting Lens for Intune 0.11: Compare a Device with a Microsoft Security Baseline](https://www.youtube.com/watch?v=I8PAiH-9n0s)
 - [Changelog](https://github.com/SasStu/setting-lens-for-intune/blob/main/CHANGELOG.md)
 - [Compare with template in the README](https://github.com/SasStu/setting-lens-for-intune#compare-with-template)
 - Example exports: [HTML](https://settinglens.sastu-insights.com/examples/SettingLens_CONTOSO-PC-001_example.html), [PDF](https://settinglens.sastu-insights.com/examples/SettingLens_CONTOSO-PC-001_example.pdf), [Markdown](https://github.com/SasStu/setting-lens-for-intune/blob/main/docs/examples/SettingLens_CONTOSO-PC-001_example.md)
