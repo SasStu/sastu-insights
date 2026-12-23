@@ -136,7 +136,7 @@ Thank you to the team for the honest feedback. If you have the same kind of feed
 
 ## How to Get It
 
-- **Stores:** installs from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/setting-lens-for-intune/mgdllinncocoihfghcaeaegklackdjhj) and the [Chrome Web Store](https://chromewebstore.google.com/detail/setting-lens-for-intune/laffggcndpfiefkcphfdmndahkibldab) update themselves. Edge Add-ons already has 0.12.2, the Chrome Web Store follows after its review.
+- **Stores:** installs from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/setting-lens-for-intune/mgdllinncocoihfghcaeaegklackdjhj) and the [Chrome Web Store](https://chromewebstore.google.com/detail/setting-lens-for-intune/laffggcndpfiefkcphfdmndahkibldab) update themselves. Both stores already have 0.12.2.
 - **GitHub build:** extract the [latest release](https://github.com/SasStu/setting-lens-for-intune/releases/latest) over your existing folder and select **Reload** on the extension's card.
 - **New here?** The [launch article](https://sastu-insights.com/posts/The-GPResult-I-Missed-in-Intune-Introducing-Setting-Lens/#before-you-start-the-app-registration) covers the app registration, the install options and the rollout with Intune.
 
